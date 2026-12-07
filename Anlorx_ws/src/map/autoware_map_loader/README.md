@@ -208,3 +208,68 @@ When `enable_selected_map_loading` is `true`, the node additionally:
 This flag enables to use the `overwriteLaneletsCenterlineWithWaypoints` function instead of `overwriteLaneletsCenterline`. Please see [the document of the autoware_lanelet2_extension package](https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/main/autoware_lanelet2_extension/docs/lanelet2_format_extension.md#centerline) in detail.
 
 ![overwrite_lanelets_centerline](docs/overwrite_lanelets_centerline.drawio.svg)
+
+## grid_map_loader
+
+`autoware_grid_map_loader` loads a static 2D map at startup. Supply a Nav2 map
+YAML file and the PGM or PNG named in its `image` field. Relative image paths
+are resolved from the YAML directory. The loader honors the map's resolution,
+origin (x, y, yaw in radians), mode, negate flag and thresholds. When displaying
+the grid with a PCD or Lanelet2 map, express its origin and yaw in the same
+Autoware map coordinate system.
+
+### Build and launch on ROS 2 Humble
+
+Run these commands from the root of an Autoware workspace containing this
+package and its dependencies.
+
+```bash
+source /opt/ros/humble/setup.bash
+sudo apt install ros-humble-nav2-map-server
+colcon build --symlink-install --packages-up-to autoware_map_loader
+source install/setup.bash
+ros2 launch autoware_map_loader grid_map_loader.launch.xml \
+  grid_map_path:="$(ros2 pkg prefix --share autoware_map_loader)/examples/grid_map.yaml"
+```
+
+Set `grid_map_path:=/absolute/path/to/map.yaml` to load your own map. To adjust
+the costmap or frame, copy `config/grid_map_loader.param.yaml`, edit the copy
+and pass `grid_map_loader_param_path:=/absolute/path/to/params.yaml` at launch.
+
+| Startup parameter | Default | Meaning |
+| --- | --- | --- |
+| `grid_map_path` | Required launch argument | Map YAML file |
+| `frame_id` | `map` | Frame for the YAML origin and both grids |
+| `obstacle_threshold` | `65` | Cells with occupancy at or above this integer (1–100) seed the costmap |
+| `inflation_radius` | `0.6` | Inflation radius in metres, measured between cell centres. Zero disables inflation |
+
+### Published maps
+
+| Default launch topic | ROS 2 message | Cell values |
+| --- | --- | --- |
+| `/map/global_grid_map` | `nav_msgs/msg/OccupancyGrid` | Occupancy from Nav2 MapIO, with unknown cells set to −1 |
+| `/map/global_costmap` | `nav_msgs/msg/OccupancyGrid` | Unknown −1, clear 0, inflated 1–99, obstacle 100 |
+
+The costmap uses the nearest obstacle's Euclidean distance and decreases
+linearly to 1 at the inflation radius. Known cells outside that radius have
+cost 0. Unknown cells retain −1. Both grids share the same frame, timestamp
+and map metadata. The launch arguments `grid_map_topic` and `costmap_topic`
+override the names shown above.
+
+Both publishers send once and retain the sample for the lifetime of the node
+using reliable, transient-local QoS with depth 1. In RViz2, set **Fixed Frame**
+to the configured frame, add two **Map** displays and select **Transient Local**
+durability for each. To read the cached metadata from a second terminal, run
+the following commands after sourcing the workspace.
+
+```bash
+ros2 topic echo /map/global_grid_map nav_msgs/msg/OccupancyGrid --once --field info --qos-durability transient_local
+ros2 topic echo /map/global_costmap nav_msgs/msg/OccupancyGrid --once --field info --qos-durability transient_local
+```
+
+Run the focused costmap and late-subscriber tests from the workspace root.
+
+```bash
+colcon test --packages-select autoware_map_loader --ctest-args -R 'grid_map_loader|grid_costmap' --output-on-failure
+colcon test-result --verbose
+```

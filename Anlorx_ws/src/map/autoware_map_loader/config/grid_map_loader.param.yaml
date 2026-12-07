@@ -1,0 +1,5 @@
+/**:
+  ros__parameters:
+    frame_id: map
+    obstacle_threshold: 65  # Occupancy cutoff for a costmap obstacle, in [1, 100].
+    inflation_radius: 0.6   # Metres from the nearest obstacle centre. Zero disables inflation.

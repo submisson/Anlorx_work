@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>fleet_bridge</name><version>1.0.0</version>
+  <description>Project fleet client for Autoware Universe and ROS 2 Humble.</description>
+  <maintainer email="maintainer@example.invalid">Fleet Console maintainers</maintainer><license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend><depend>rcpputils</depend><depend>rosidl_typesupport_cpp</depend>
+  <depend>rosidl_typesupport_introspection_cpp</depend><depend>rosidl_runtime_cpp</depend>
+  <depend>std_msgs</depend><depend>nav_msgs</depend><depend>sensor_msgs</depend><depend>cv_bridge</depend><depend>libopencv-dev</depend>
+  <depend>autoware_adapi_v1_msgs</depend><depend>autoware_adapi_version_msgs</depend>
+  <depend condition="$FLEET_LEGACY_GEAR != '1'">autoware_vehicle_msgs</depend>
+  <depend condition="$FLEET_LEGACY_GEAR == '1'">autoware_auto_vehicle_msgs</depend><depend>tier4_external_api_msgs</depend>
+  <depend>nlohmann-json-dev</depend><depend>openssl</depend>
+  <exec_depend>launch_ros</exec_depend><exec_depend>ament_index_python</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

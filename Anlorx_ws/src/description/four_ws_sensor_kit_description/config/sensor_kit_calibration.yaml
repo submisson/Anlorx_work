@@ -1,13 +1,46 @@
-# NEW DESIGN, not measured calibration. ROS FLU: x forward, y LEFT, z up; radians.
-# All positions are relative to rear-axle-ground base_link / coincident sensor_kit_base_link.
+# 按图2布置；安装坐标由现有 CAD 估算，并非实车测量标定。
+# ROS FLU: +x 前进，+y 左，+z 上；位置 m，角度 rad。
+# 下列外参以 sensor_kit_base_link 为参考，原点在后轴中心的地面投影处。
+# base_link 位于四个轮心的几何中心。两个坐标系的变换见 sensors_calibration.yaml。
+# L1 顶部正装；L2/L3 左前/左后高位倒装；L4/L5 右前/右中低位倒装。
+# roll=pi 表示倒装，不要再在点云驱动中重复施加该外参。
+# 坐标原点为简化雷达外壳中心，实机需按厂家光学原点重新标定。
 sensor_kit_base_link:
-  velodyne_top_base_link:
-    x: 0.60825
+  mid360_l1_base_link:
+    x: 1.43825
     y: 0.44
-    z: 1.865
-    roll: 0
-    pitch: 0
-    yaw: 0
+    z: 1.885
+    roll: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  mid360_l2_base_link:
+    x: 1.59325
+    y: 0.565
+    z: 1.8
+    roll: 3.141592653589793
+    pitch: 0.0
+    yaw: 0.0
+  mid360_l3_base_link:
+    x: -0.37675
+    y: 0.565
+    z: 1.8
+    roll: 3.141592653589793
+    pitch: 0.0
+    yaw: 0.0
+  mid360_l4_base_link:
+    x: 1.59325
+    y: -0.71
+    z: 0.46
+    roll: 3.141592653589793
+    pitch: 0.0
+    yaw: 0.0
+  mid360_l5_base_link:
+    x: 0.60825
+    y: -0.71
+    z: 0.46
+    roll: 3.141592653589793
+    pitch: 0.0
+    yaw: 0.0
   CAM_FRONT/camera_link:
     x: 1.5932499999999998
     y: 0.43

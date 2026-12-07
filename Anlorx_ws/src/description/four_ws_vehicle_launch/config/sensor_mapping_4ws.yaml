@@ -1,21 +1,100 @@
-# Bridge-specific FRU extrinsics are separate from the ROS TF extrinsics.
-default_sensor_kit_name: four_ws_carla_sensor_kit_description
+# 五个 Livox MID-360，外参读取 sensor_kit_calibration.yaml（ROS FLU）。
+# CARLA ray_cast 仅近似 360° / -7°~52° / 200000 点/s；不复现非重复扫描。
+# channels=64 是仿真离散化参数，MID-360 不是“64线雷达”。
+# 70 m 是高反射率目标参考上限，并非所有目标的保证距离。
+# 所有 FOV 均为雷达局部坐标；倒装由标定 roll=pi 完成，不再倒转 FOV。
+# 桥接器仍须负责 ROS FLU 与 CARLA FRU 的坐标转换。
+# 官方参数：https://www.livoxtech.com/mid-360/specs
+default_sensor_kit_name: four_ws_sensor_kit_description
 sensor_mappings:
-  velodyne_top_base_link:
+  mid360_l1_base_link:
     carla_type: sensor.lidar.ray_cast
-    id: top
+    id: l1
     ros_config:
-      frame_id: velodyne_top
-      topic_base: /sensing/lidar/top
+      frame_id: mid360_l1
+      topic_base: /sensing/lidar/l1
       topic_suffix: /pointcloud_before_sync
       frequency_hz: 10
       qos_profile: best_effort
     parameters:
-      range: 80
-      channels: 32
-      points_per_second: 320000
-      upper_fov: 15.0
-      lower_fov: -25.0
+      range: 70
+      channels: 64
+      points_per_second: 200000
+      horizontal_fov: 360.0
+      upper_fov: 52.0
+      lower_fov: -7.0
+      rotation_frequency: 10
+      noise_stddev: 0.0
+  mid360_l2_base_link:
+    carla_type: sensor.lidar.ray_cast
+    id: l2
+    ros_config:
+      frame_id: mid360_l2
+      topic_base: /sensing/lidar/l2
+      topic_suffix: /pointcloud_before_sync
+      frequency_hz: 10
+      qos_profile: best_effort
+    parameters:
+      range: 70
+      channels: 64
+      points_per_second: 200000
+      horizontal_fov: 360.0
+      upper_fov: 52.0
+      lower_fov: -7.0
+      rotation_frequency: 10
+      noise_stddev: 0.0
+  mid360_l3_base_link:
+    carla_type: sensor.lidar.ray_cast
+    id: l3
+    ros_config:
+      frame_id: mid360_l3
+      topic_base: /sensing/lidar/l3
+      topic_suffix: /pointcloud_before_sync
+      frequency_hz: 10
+      qos_profile: best_effort
+    parameters:
+      range: 70
+      channels: 64
+      points_per_second: 200000
+      horizontal_fov: 360.0
+      upper_fov: 52.0
+      lower_fov: -7.0
+      rotation_frequency: 10
+      noise_stddev: 0.0
+  mid360_l4_base_link:
+    carla_type: sensor.lidar.ray_cast
+    id: l4
+    ros_config:
+      frame_id: mid360_l4
+      topic_base: /sensing/lidar/l4
+      topic_suffix: /pointcloud_before_sync
+      frequency_hz: 10
+      qos_profile: best_effort
+    parameters:
+      range: 70
+      channels: 64
+      points_per_second: 200000
+      horizontal_fov: 360.0
+      upper_fov: 52.0
+      lower_fov: -7.0
+      rotation_frequency: 10
+      noise_stddev: 0.0
+  mid360_l5_base_link:
+    carla_type: sensor.lidar.ray_cast
+    id: l5
+    ros_config:
+      frame_id: mid360_l5
+      topic_base: /sensing/lidar/l5
+      topic_suffix: /pointcloud_before_sync
+      frequency_hz: 10
+      qos_profile: best_effort
+    parameters:
+      range: 70
+      channels: 64
+      points_per_second: 200000
+      horizontal_fov: 360.0
+      upper_fov: 52.0
+      lower_fov: -7.0
       rotation_frequency: 10
       noise_stddev: 0.0
   CAM_FRONT/camera_link:
@@ -135,7 +214,11 @@ normalization:
   - _link
   - /camera_link
 enabled_sensors:
-- velodyne_top_base_link
+- mid360_l1_base_link
+- mid360_l2_base_link
+- mid360_l3_base_link
+- mid360_l4_base_link
+- mid360_l5_base_link
 - CAM_FRONT/camera_link
 - CAM_FRONT_LEFT/camera_link
 - CAM_FRONT_RIGHT/camera_link

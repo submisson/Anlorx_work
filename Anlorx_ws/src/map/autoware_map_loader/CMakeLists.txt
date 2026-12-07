@@ -5,6 +5,7 @@ find_package(autoware_cmake REQUIRED)
 autoware_package()
 
 find_package(PCL REQUIRED COMPONENTS common io filters)
+find_package(nav2_map_server REQUIRED)
 
 ament_auto_add_library(pointcloud_map_loader_node SHARED
   src/pointcloud_map_loader/pointcloud_map_loader_node.cpp
@@ -53,7 +54,24 @@ autoware_agnocast_wrapper_register_node(lanelet2_map_loader_node
   AGNOCAST_EXECUTOR AgnocastOnlyCallbackIsolatedExecutor
 )
 
+ament_auto_add_library(grid_map_loader_node SHARED
+  src/grid_map_loader/grid_map_loader_node.cpp
+  src/grid_map_loader/costmap.cpp
+)
+if(TARGET nav2_map_server::map_io)
+  target_link_libraries(grid_map_loader_node nav2_map_server::map_io)
+else()
+  find_library(NAV2_MAP_IO_LIBRARY NAMES map_io HINTS "${nav2_map_server_DIR}/../../../lib")
+  target_link_libraries(grid_map_loader_node ${NAV2_MAP_IO_LIBRARY})
+endif()
+
+rclcpp_components_register_node(grid_map_loader_node
+  PLUGIN "autoware::map_loader::GridMapLoaderNode"
+  EXECUTABLE autoware_grid_map_loader
+)
+
 if(BUILD_TESTING)
+  add_launch_test(test/grid_map_loader_launch.test.py TIMEOUT 45)
   if(NOT (DEFINED ENV{ENABLE_AGNOCAST} AND "$ENV{ENABLE_AGNOCAST}" STREQUAL "1"))
     add_launch_test(
       test/lanelet2_map_loader_launch.test.py
@@ -82,6 +100,8 @@ if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   find_package(ament_index_cpp REQUIRED)
   ament_lint_auto_find_test_dependencies()
+  add_testcase(test/grid_map_loader/test_grid_costmap.cpp)
+  target_include_directories(test_grid_costmap PRIVATE src/grid_map_loader)
   add_testcase(test/pointcloud_map_loader/test_cylinder_box_overlap.cpp)
   add_testcase(test/pointcloud_map_loader/test_replace_with_absolute_path.cpp)
   add_testcase(test/pointcloud_map_loader/test_load_pcd_metadata.cpp)
@@ -111,4 +131,5 @@ autoware_ament_auto_package(
   INSTALL_TO_SHARE
   launch
   config
+  examples
 )

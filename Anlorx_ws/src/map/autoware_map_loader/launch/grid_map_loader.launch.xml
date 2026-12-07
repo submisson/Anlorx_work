@@ -1,0 +1,13 @@
+<launch>
+  <arg name="grid_map_path" description="Path to the occupancy map YAML file"/>
+  <arg name="grid_map_loader_param_path" default="$(find-pkg-share autoware_map_loader)/config/grid_map_loader.param.yaml"/>
+  <arg name="grid_map_topic" default="/map/global_grid_map"/>
+  <arg name="costmap_topic" default="/map/global_costmap"/>
+
+  <node pkg="autoware_map_loader" exec="autoware_grid_map_loader" name="grid_map_loader" output="both">
+    <param from="$(var grid_map_loader_param_path)"/>
+    <param name="grid_map_path" value="$(var grid_map_path)"/>
+    <remap from="output/global_grid_map" to="$(var grid_map_topic)"/>
+    <remap from="output/global_costmap" to="$(var costmap_topic)"/>
+  </node>
+</launch>

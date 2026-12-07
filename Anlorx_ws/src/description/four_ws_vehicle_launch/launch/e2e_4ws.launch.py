@@ -20,7 +20,7 @@ def _launch(context):
     names={e.attrib.get('name') for e in ET.parse(bf).iter('arg')}
     required={'vehicle_type','sensor_kit_name','sensor_mapping_file'}
     if not required.issubset(names):
-        raise RuntimeError('This older CARLA bridge uses a different sensor interface. Missing launch arguments: '+str(required-names)+'. Use carla/objects_4ws.json with its legacy loader; see docs/INTEGRATION_中文.md. No Prius fallback is selected.')
+        raise RuntimeError('This older CARLA bridge uses a different sensor interface. Missing launch arguments: '+str(required-names)+'. This archive requires a bridge that accepts sensor_kit_name and sensor_mapping_file; see README_中文.md.')
     map_path=LaunchConfiguration('map_path').perform(context)
     e2e=aw/'launch/e2e_simulator.launch.xml'
     enames={e.attrib.get('name') for e in ET.parse(e2e).iter('arg')}
@@ -31,7 +31,7 @@ def _launch(context):
         af=aw/'launch/autoware.launch.xml'
         enames={e.attrib.get('name') for e in ET.parse(af).iter('arg')}
         args.update(launch_vehicle_interface='false',launch_sensing_driver='false',launch_system_monitor='false')
-    bargs={'vehicle_type':LaunchConfiguration('vehicle_type').perform(context),'sensor_kit_name':'four_ws_carla_sensor_kit_description','sensor_mapping_file':str(own/'config/sensor_mapping_4ws.yaml'),'vehicle_model':'four_ws_vehicle','map_path':map_path,'carla_map':'Town01','use_sim_time':'true'}
+    bargs={'vehicle_type':LaunchConfiguration('vehicle_type').perform(context),'sensor_kit_name':'four_ws_sensor_kit_description','sensor_mapping_file':str(own/'config/sensor_mapping_4ws.yaml'),'vehicle_model':'four_ws_vehicle','map_path':map_path,'carla_map':'Town01','use_sim_time':'true'}
     return [
         LogInfo(msg='4WS_vehicle uses four_ws_vehicle ROS packages. This launch is front-steer compatibility only; independent 4WS requires the separate controller/runtime.'),
         IncludeLaunchDescription(AnyLaunchDescriptionSource(str(af)),launch_arguments={k:v for k,v in args.items() if k in enames}.items()),

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>four_ws_sensor_kit_description</name><version>1.0.0</version>
-  <description>4WS_vehicle CAD-derived simulation assets</description>
+  <description>Four-wheel steering sensor kit with five Livox MID-360 LiDARs</description>
   <maintainer email="maintainer@example.invalid">4WS vehicle maintainer</maintainer>
   <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>

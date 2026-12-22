@@ -1,0 +1,8 @@
+/**:
+  ros__parameters:
+    frame_id: map
+    obstacle_threshold: 65
+    inflation_radius: 0.6
+    use_wayarea: true
+    use_parkinglot: true
+    inflate_lanelet_boundary: false

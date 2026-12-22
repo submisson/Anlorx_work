@@ -1,0 +1,22 @@
+/**:
+  ros__parameters:
+    cruise_mps: 0.70
+    global_lethal: 100
+    local_lethal: 65
+    fork:
+      # Provisional SI dimensions. Set calibrated only after measuring the real installation.
+      calibrated: false
+      mount_x: 0.0
+      tip_right: 1.10
+      insertion: 0.35
+      approach: 0.65
+      slide_out: 0.15
+      lift: 0.10
+      min_z: 0.03
+      max_z: 1.2
+      max_slide: 0.30
+      travel_z: 0.14
+      loaded_right: 1.45
+      pallet_half_width: 0.50
+      pallet_depth: 0.70
+      timeout: 35.0

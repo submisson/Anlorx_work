@@ -1,0 +1,78 @@
+material Mall/Concrete
+{
+  technique { pass {
+    ambient 0.85 0.85 0.85 1
+    diffuse 0.95 0.95 0.95 1
+    specular 0.05 0.05 0.05 1 12
+    texture_unit { texture concrete.png
+      scale 0.25 0.25
+      tex_address_mode wrap
+      filtering trilinear
+    }
+  } }
+}
+material Mall/ConcreteDark
+{
+  technique { pass {
+    ambient 0.85 0.85 0.85 1
+    diffuse 0.95 0.95 0.95 1
+    specular 0.05 0.05 0.05 1 12
+    texture_unit { texture concrete_dark.png
+      scale 0.25 0.25
+      tex_address_mode wrap
+      filtering trilinear
+    }
+  } }
+}
+material Mall/Asphalt
+{
+  technique { pass {
+    ambient 0.85 0.85 0.85 1
+    diffuse 0.95 0.95 0.95 1
+    specular 0.05 0.05 0.05 1 12
+    texture_unit { texture asphalt.png
+      scale 0.25 0.25
+      tex_address_mode wrap
+      filtering trilinear
+    }
+  } }
+}
+material Mall/Soil
+{
+  technique { pass {
+    ambient 0.85 0.85 0.85 1
+    diffuse 0.95 0.95 0.95 1
+    specular 0.05 0.05 0.05 1 12
+    texture_unit { texture soil.png
+      scale 0.25 0.25
+      tex_address_mode wrap
+      filtering trilinear
+    }
+  } }
+}
+material Mall/Wood
+{
+  technique { pass {
+    ambient 0.85 0.85 0.85 1
+    diffuse 0.95 0.95 0.95 1
+    specular 0.05 0.05 0.05 1 12
+    texture_unit { texture wood.png
+      scale 0.25 0.25
+      tex_address_mode wrap
+      filtering trilinear
+    }
+  } }
+}
+material Mall/Brick
+{
+  technique { pass {
+    ambient 0.85 0.85 0.85 1
+    diffuse 0.95 0.95 0.95 1
+    specular 0.05 0.05 0.05 1 12
+    texture_unit { texture brick.png
+      scale 0.25 0.25
+      tex_address_mode wrap
+      filtering trilinear
+    }
+  } }
+}

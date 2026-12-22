@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Grid-only operation with existing localization, vehicle and safety interfaces. -->
+  <arg name="grid_map_path" default="" description="Empty uses externally supplied /map/global_costmap"/>
+  <arg name="use_sim_time" default="false"/>
+  <arg name="vehicle_id" default="four_ws"/>
+  <arg name="launch_control" default="true"/>
+  <arg name="launch_wheel_adapter" default="false"/>
+  <arg name="check_external_emergency_heartbeat" default="true"/>
+  <arg name="planner_config" default="$(find-pkg-share anlorx_four_ws_planner)/config/four_ws.param.yaml"/>
+  <let name="vehicle_model" value="four_ws_vehicle"/>
+  <group scoped="false">
+    <include file="$(find-pkg-share autoware_global_parameter_loader)/launch/global_params.launch.py">
+      <arg name="use_sim_time" value="$(var use_sim_time)"/>
+      <arg name="vehicle_model" value="$(var vehicle_model)"/>
+    </include>
+  </group>
+  <group if="$(eval &quot;'$(var grid_map_path)' != ''&quot;)">
+    <include file="$(find-pkg-share autoware_map_loader)/launch/grid_map_loader.launch.xml">
+      <arg name="grid_map_path" value="$(var grid_map_path)"/>
+      <arg name="grid_map_loader_param_path" value="$(find-pkg-share anlorx_four_ws_planner)/config/grid.param.yaml"/>
+    </include>
+  </group>
+  <group>
+    <push-ros-namespace namespace="planning/mission_planning"/>
+    <include file="$(find-pkg-share autoware_mission_planner_universe)/launch/mission_planner.launch.xml">
+      <arg name="mission_planner_param_path" value="$(find-pkg-share autoware_launch)/config/planning/mission_planning/mission_planner/mission_planner_four_ws.param.yaml"/>
+    </include>
+  </group>
+  <group>
+    <push-ros-namespace namespace="planning/scenario_planning"/>
+    <include file="$(find-pkg-share autoware_scenario_selector)/launch/scenario_selector.launch.xml">
+      <arg name="input_lane_driving_trajectory" value="lane_driving/trajectory"/>
+      <arg name="input_parking_trajectory" value="parking/trajectory"/>
+      <arg name="input_lanelet_map" value="/map/vector_map"/>
+      <arg name="input_route" value="/planning/route"/>
+      <arg name="input_odometry" value="/localization/kinematic_state"/>
+      <arg name="input_operation_mode_state" value="/system/operation_mode/state"/>
+      <arg name="is_parking_completed" value="parking/is_completed"/>
+      <arg name="output_scenario" value="/planning/scenario_planning/scenario"/>
+      <arg name="output_trajectory" value="/planning/anlorx/native_trajectory"/>
+    </include>
+  </group>
+  <include file="$(find-pkg-share anlorx_four_ws_planner)/launch/planner.launch.xml">
+    <arg name="config" value="$(var planner_config)"/>
+    <arg name="use_sim_time" value="$(var use_sim_time)"/>
+  </include>
+  <group if="$(var launch_control)">
+    <let name="launch_lane_departure_checker" value="false"/>
+    <include file="$(find-pkg-share autoware_launch)/launch/components/tier4_control_component.launch.xml">
+      <arg name="vehicle_model" value="$(var vehicle_model)"/>
+      <arg name="vehicle_id" value="$(var vehicle_id)"/>
+      <arg name="use_sim_time" value="$(var use_sim_time)"/>
+    </include>
+  </group>
+  <group if="$(var launch_wheel_adapter)">
+    <include file="$(find-pkg-share anlorx_four_wheel_control_adapter)/launch/four_wheel_control_adapter.launch.xml">
+      <arg name="use_sim_time" value="$(var use_sim_time)"/>
+    </include>
+  </group>
+</launch>

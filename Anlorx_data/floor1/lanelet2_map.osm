@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="VMBQt-Offline-0.1">
+  <node id="1" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="-0.365794610" />
+    <tag k="local_y" v="-13.158769166" />
+  </node>
+  <node id="2" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.391566500" />
+    <tag k="local_y" v="-13.092549010" />
+  </node>
+  <node id="3" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.293660456" />
+    <tag k="local_y" v="-13.126682082" />
+  </node>
+  <node id="4" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.278224213" />
+    <tag k="local_y" v="-13.135925791" />
+  </node>
+  <node id="5" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.292209761" />
+    <tag k="local_y" v="-13.123614849" />
+  </node>
+  <node id="6" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.321830939" />
+    <tag k="local_y" v="-13.087075163" />
+  </node>
+  <node id="7" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.356180152" />
+    <tag k="local_y" v="-13.027312640" />
+  </node>
+  <node id="8" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.387300382" />
+    <tag k="local_y" v="-12.946091595" />
+  </node>
+  <node id="9" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.409175487" />
+    <tag k="local_y" v="-12.844138684" />
+  </node>
+  <node id="10" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.416269740" />
+    <tag k="local_y" v="-12.720309384" />
+  </node>
+  <node id="11" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.402011158" />
+    <tag k="local_y" v="-12.571736702" />
+  </node>
+  <node id="12" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.357728164" />
+    <tag k="local_y" v="-12.394887280" />
+  </node>
+  <node id="13" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.272494550" />
+    <tag k="local_y" v="-12.187069706" />
+  </node>
+  <node id="14" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="0.955424751" />
+    <tag k="local_y" v="-11.639362707" />
+  </node>
+  <node id="15" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="0.030491153" />
+    <tag k="local_y" v="-1.084335577" />
+  </node>
+  <node id="16" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="0.199834468" />
+    <tag k="local_y" v="-0.485474191" />
+  </node>
+  <node id="17" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="0.350718976" />
+    <tag k="local_y" v="-0.079164447" />
+  </node>
+  <node id="18" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="0.534382912" />
+    <tag k="local_y" v="0.309198030" />
+  </node>
+  <node id="19" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="0.751606716" />
+    <tag k="local_y" v="0.677028470" />
+  </node>
+  <node id="20" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.002321419" />
+    <tag k="local_y" v="1.021227229" />
+  </node>
+  <node id="21" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.285415369" />
+    <tag k="local_y" v="1.338541058" />
+  </node>
+  <node id="22" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.598749632" />
+    <tag k="local_y" v="1.626033477" />
+  </node>
+  <node id="23" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.939417847" />
+    <tag k="local_y" v="1.881524798" />
+  </node>
+  <node id="24" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.304182587" />
+    <tag k="local_y" v="2.103858102" />
+  </node>
+  <node id="25" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.689945471" />
+    <tag k="local_y" v="2.292921192" />
+  </node>
+  <node id="26" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.094111096" />
+    <tag k="local_y" v="2.449458376" />
+  </node>
+  <node id="27" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.638950963" />
+    <tag k="local_y" v="2.611766340" />
+  </node>
+  <node id="28" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="10.822907774" />
+    <tag k="local_y" v="2.687029500" />
+  </node>
+  <node id="30" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="-0.271657452" />
+    <tag k="local_y" v="-15.656996176" />
+  </node>
+  <node id="31" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="1.860451692" />
+    <tag k="local_y" v="-15.576654920" />
+  </node>
+  <node id="32" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.358407177" />
+    <tag k="local_y" v="-15.403052252" />
+  </node>
+  <node id="33" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.758603142" />
+    <tag k="local_y" v="-15.163402316" />
+  </node>
+  <node id="34" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.101857216" />
+    <tag k="local_y" v="-14.861248930" />
+  </node>
+  <node id="35" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.389725180" />
+    <tag k="local_y" v="-14.506144719" />
+  </node>
+  <node id="36" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.620884248" />
+    <tag k="local_y" v="-14.103962307" />
+  </node>
+  <node id="37" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.791061056" />
+    <tag k="local_y" v="-13.659815911" />
+  </node>
+  <node id="38" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.894041367" />
+    <tag k="local_y" v="-13.179857405" />
+  </node>
+  <node id="39" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.923130524" />
+    <tag k="local_y" v="-12.672109843" />
+  </node>
+  <node id="40" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.872670132" />
+    <tag k="local_y" v="-12.146318749" />
+  </node>
+  <node id="41" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.739101385" />
+    <tag k="local_y" v="-11.612896014" />
+  </node>
+  <node id="42" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.521120113" />
+    <tag k="local_y" v="-11.081411579" />
+  </node>
+  <node id="43" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.397381497" />
+    <tag k="local_y" v="-10.867665249" />
+  </node>
+  <node id="44" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.560996842" />
+    <tag k="local_y" v="-1.323128492" />
+  </node>
+  <node id="45" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.578281510" />
+    <tag k="local_y" v="-1.262003430" />
+  </node>
+  <node id="46" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.656815087" />
+    <tag k="local_y" v="-1.050524081" />
+  </node>
+  <node id="47" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.745359335" />
+    <tag k="local_y" v="-0.863294818" />
+  </node>
+  <node id="48" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.843133816" />
+    <tag k="local_y" v="-0.697730872" />
+  </node>
+  <node id="49" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="2.950207498" />
+    <tag k="local_y" v="-0.550732598" />
+  </node>
+  <node id="50" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.067692032" />
+    <tag k="local_y" v="-0.419046748" />
+  </node>
+  <node id="51" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.197726355" />
+    <tag k="local_y" v="-0.299736841" />
+  </node>
+  <node id="52" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.343216825" />
+    <tag k="local_y" v="-0.190623190" />
+  </node>
+  <node id="53" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.507400871" />
+    <tag k="local_y" v="-0.090548875" />
+  </node>
+  <node id="54" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.693376873" />
+    <tag k="local_y" v="0.000598301" />
+  </node>
+  <node id="55" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="3.903740234" />
+    <tag k="local_y" v="0.082074028" />
+  </node>
+  <node id="56" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="4.016219454" />
+    <tag k="local_y" v="0.115581622" />
+  </node>
+  <node id="57" lat="0.000000000000" lon="0.000000000000">
+    <tag k="ele" v="0.000000000" />
+    <tag k="local_x" v="10.849097739" />
+    <tag k="local_y" v="0.187166686" />
+  </node>
+  <way id="29">
+    <nd ref="1" />
+    <nd ref="2" />
+    <nd ref="3" />
+    <nd ref="4" />
+    <nd ref="5" />
+    <nd ref="6" />
+    <nd ref="7" />
+    <nd ref="8" />
+    <nd ref="9" />
+    <nd ref="10" />
+    <nd ref="11" />
+    <nd ref="12" />
+    <nd ref="13" />
+    <nd ref="14" />
+    <nd ref="15" />
+    <nd ref="16" />
+    <nd ref="17" />
+    <nd ref="18" />
+    <nd ref="19" />
+    <nd ref="20" />
+    <nd ref="21" />
+    <nd ref="22" />
+    <nd ref="23" />
+    <nd ref="24" />
+    <nd ref="25" />
+    <nd ref="26" />
+    <nd ref="27" />
+    <nd ref="28" />
+    <tag k="lane_change" v="no" />
+    <tag k="subtype" v="solid" />
+    <tag k="type" v="line_thin" />
+  </way>
+  <way id="58">
+    <nd ref="30" />
+    <nd ref="31" />
+    <nd ref="32" />
+    <nd ref="33" />
+    <nd ref="34" />
+    <nd ref="35" />
+    <nd ref="36" />
+    <nd ref="37" />
+    <nd ref="38" />
+    <nd ref="39" />
+    <nd ref="40" />
+    <nd ref="41" />
+    <nd ref="42" />
+    <nd ref="43" />
+    <nd ref="44" />
+    <nd ref="45" />
+    <nd ref="46" />
+    <nd ref="47" />
+    <nd ref="48" />
+    <nd ref="49" />
+    <nd ref="50" />
+    <nd ref="51" />
+    <nd ref="52" />
+    <nd ref="53" />
+    <nd ref="54" />
+    <nd ref="55" />
+    <nd ref="56" />
+    <nd ref="57" />
+    <tag k="lane_change" v="no" />
+    <tag k="subtype" v="solid" />
+    <tag k="type" v="line_thin" />
+  </way>
+  <relation id="59">
+    <member type="way" ref="29" role="left" />
+    <member type="way" ref="58" role="right" />
+    <tag k="location" v="urban" />
+    <tag k="one_way" v="yes" />
+    <tag k="participant:vehicle" v="yes" />
+    <tag k="speed_limit" v="30" />
+    <tag k="subtype" v="road" />
+    <tag k="type" v="lanelet" />
+  </relation>
+</osm>

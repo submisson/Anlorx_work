@@ -1,0 +1,8 @@
+/**:
+  ros__parameters:
+    frame_id: map
+    obstacle_threshold: 65  # Occupancy cutoff for a costmap obstacle, in [1, 100].
+    inflation_radius: 0.6   # Metres from the nearest obstacle centre. Zero disables inflation.
+    use_wayarea: true              # Include road lanelets in the allowed area.
+    use_parkinglot: false           # Include parking lots and parking spaces in the allowed area.
+    inflate_lanelet_boundary: false # Also inflate cells outside the allowed area when true.

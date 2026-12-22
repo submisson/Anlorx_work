@@ -1,0 +1,12 @@
+<launch>
+  <arg name="config" default="$(find-pkg-share anlorx_four_ws_planner)/config/four_ws.param.yaml"/>
+  <arg name="use_sim_time" default="false"/>
+  <arg name="global_grid" default="/map/global_costmap"/>
+  <arg name="local_grid" default="/perception/occupancy_grid_map/map"/>
+  <node pkg="anlorx_four_ws_planner" exec="four_ws_planner" name="anlorx_four_ws_planner" output="screen">
+    <param from="$(var config)"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+    <remap from="/map/global_costmap" to="$(var global_grid)"/>
+    <remap from="/perception/occupancy_grid_map/map" to="$(var local_grid)"/>
+  </node>
+</launch>

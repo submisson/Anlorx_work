@@ -1,0 +1,50 @@
+# RoboSense RSHELIOS 32 lines, 10 Hz + ASENSING IMU 100 Hz.
+# Requires the accompanying ROBOSENSE=5 preprocessing source changes.
+/**:
+    ros__parameters:
+        feature_extract_enable: false
+        point_filter_num: 3
+        max_iteration: 4
+        filter_size_surf: 0.3
+        filter_size_map: 0.3
+        cube_side_length: 500.0
+        runtime_pos_log_enable: false
+        map_file_path: "./rshelios_map.pcd"
+
+        common:
+            lid_topic: "/sensing/lidar/top/points_xyzirt"
+            imu_topic: "/sensing/imu/imu_raw"
+            time_sync_en: false
+            time_offset_lidar_to_imu: -0.011563
+
+        preprocess:
+            lidar_type: 5       # ROBOSENSE; only with supplied patch
+            scan_line: 32
+            scan_rate: 10
+            timestamp_unit: 0  # seconds, SDK FLOAT64 absolute timestamp
+            blind: 0.5
+
+        mapping:
+            acc_cov: 0.1       # original defaults, not measured noise
+            gyr_cov: 0.1
+            b_acc_cov: 0.0001
+            b_gyr_cov: 0.0001
+            fov_degree: 360.0
+            det_range: 100.0
+            extrinsic_est_en: false
+            extrinsic_T: [-0.128203, -0.111161, -0.115071]
+            extrinsic_R: [0.999273, -0.030203, -0.023251,
+                          0.030317,  0.999530,  0.004557,
+                          0.023102, -0.005259,  0.999719]
+
+        publish:
+            path_en: true
+            effect_map_en: false
+            map_en: true       # original source accumulates at 1 Hz
+            scan_publish_en: true
+            dense_publish_en: false
+            scan_bodyframe_pub_en: true
+
+        pcd_save:
+            pcd_save_en: true  # /map_save saves the 1 Hz accumulated map in this version
+            interval: -1       # original interval saving code is commented out

@@ -1,0 +1,5 @@
+/**:
+  ros__parameters:
+    use_wayarea: false
+    use_parkinglot: false
+    inflation_radius: 0.6

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <!-- The description and real devices also work without the Autoware stack. -->
+  <arg name="with_autoware" default="true"/>
+  <arg name="start_vehicle_interface" default="true"/>
+  <arg name="sensing" default="true"/>
+  <arg name="launch_sensing_driver" default="true"/>
+  <arg name="launch_lidar_fusion" default="true" description="Start the five-input lidar merger"/>
+  <arg name="lidar_intra_process" default="true" description="Use intra-process transport for the five main PointCloud2 inputs"/>
+  <arg name="lidar_share_container" default="true" description="Share Autoware pointcloud_container with the real lidar components when IPC is enabled"/>
+  <arg name="lidar_cyclone_profile" default="true" description="Use the 4WS Cyclone DDS profile when CYCLONEDDS_URI is unset"/>
+  <arg name="system" default="true"/>
+  <arg name="map" default="true"/>
+  <arg name="localization" default="true"/>
+  <arg name="perception" default="true"/>
+  <arg name="planning" default="true"/>
+  <arg name="control" default="true"/>
+  <arg name="api" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="rviz_config_name" default="real_4ws.rviz"/>
+  <arg name="enable_tx" default="false"/>
+  <arg name="authorization_id" default="-1" description="Confirmed numeric NModel permission frame ID"/>
+  <arg name="can_bind_ip" default="0.0.0.0"/>
+  <arg name="can_port" default="8001"/>
+  <arg name="imu_port" default="/dev/imu"/>
+  <arg name="imu_baudrate" default="230400"/>
+  <arg name="rslidar_config" default="$(find-pkg-share rslidar_sdk)/config/config.yaml"/>
+  <arg name="livox_config" default="$(find-pkg-share livox_ros_driver2)/config/MID360_multi_config.json"/>
+  <arg name="livox_output" default="$(find-pkg-share autoware_launch)/config/real_4ws/mid360_output.json"/>
+  <arg name="livox_realtime_pointcloud" default="true" description="Use host receive time and live-only Livox point cloud queues"/>
+  <arg name="merger_param_path" default="$(find-pkg-share autoware_launch)/config/real_4ws/cloud_merger.param.yaml"/>
+  <arg name="map_path" default="" description="Defaults to Anlorx_data/floor1 beside Anlorx_ws"/>
+  <arg name="pointcloud_map_file" default="pointcloud_map.pcd"/>
+  <arg name="lanelet2_map_file" default="lanelet2_map.osm"/>
+  <arg name="launch_grid_map" default="true"/>
+  <arg name="replay_static_grid" default="true" description="Replay each static grid once when new volatile readers join"/>
+  <arg name="continuous_local_costmap" default="true" description="Generate local grids outside parking lots with valid localization and perception"/>
+  <arg name="grid_map_file" default="grid_map.yaml"/>
+  <arg name="route_file" default="" description="Optional map-frame route YAML relative to map_path"/>
+  <arg name="initial_pose" default="[]"/>
+  <arg name="ndt_startup_workers" default="4" description="Independent NDT initial trials, limited by ndt.num_threads. Set 1 for serial execution."/>
+  <arg name="gnss_enabled" default="false"/>
+  <arg name="data_path" default="$(env HOME)/autoware_data/ml_models"/>
+  <arg name="four_ws_planner_config" default="$(find-pkg-share anlorx_four_ws_planner)/config/four_ws.param.yaml"/>
+  <arg name="planning_module_preset" default="four_ws_gazebo" description="Shared short-wheelbase planning parameters"/>
+  <arg name="lidar_detection_model" default="clustering"/>
+  <arg name="occupancy_grid_map_method" default="laserscan_based"/>
+  <arg name="log_grid_rates" default="true" description="Report matched and published occupancy grid rates every 5 s"/>
+  <arg name="use_traffic_light_recognition" default="false"/>
+  <arg name="launch_system_monitor" default="true"/>
+  <arg name="launch_processing_time_checker" default="false"/>
+  <let name="use_sim_time" value="false"/>
+  <let name="is_simulation" value="false"/>
+  <let name="system_run_mode" value="online"/>
+  <let name="vehicle_model" value="four_ws_vehicle"/>
+  <let name="sensor_model" value="four_ws_sensor_kit"/>
+  <let name="component_state_monitor_topic_path" value="$(find-pkg-share autoware_launch)/config/system/component_state_monitor/topics_gazebo_no_lights.yaml"/>
+  <let name="component_state_monitor_topic_path" value="$(find-pkg-share autoware_launch)/config/system/component_state_monitor/topics.yaml" if="$(var use_traffic_light_recognition)"/>
+  <include file="$(find-pkg-share autoware_launch)/launch/components/real_4ws_setup.launch.py"/>
+  <group>
+    <include file="$(find-pkg-share autoware_launch)/launch/components/real_4ws_vehicle.launch.xml"/>
+  </group>
+  <group if="$(var sensing)">
+    <include file="$(find-pkg-share autoware_launch)/launch/components/real_4ws_sensing.launch.xml"/>
+  </group>
+  <group if="$(var with_autoware)">
+    <!-- Use the local pose initializer for RViz on this vehicle. Keep AUTO alignment. -->
+    <let name="rviz_use_local_initializer" value="$(var localization)"/>
+    <include file="$(find-pkg-share autoware_launch)/launch/autoware.launch.xml">
+      <arg name="vehicle_model" value="four_ws_vehicle"/>
+      <arg name="sensor_model" value="four_ws_sensor_kit"/>
+      <arg name="map_path" value="$(var map_path)"/>
+      <arg name="grid_map_path" value="$(var map_path)/$(var grid_map_file)"/>
+      <arg name="pointcloud_map_file" value="$(var pointcloud_map_file)"/>
+      <arg name="lanelet2_map_file" value="$(var lanelet2_map_file)"/>
+      <arg name="launch_grid_map" value="$(var launch_grid_map)"/>
+      <arg name="use_sim_time" value="false"/>
+      <arg name="is_simulation" value="false"/>
+      <arg name="system_run_mode" value="online"/>
+      <arg name="launch_vehicle" value="false"/>
+      <arg name="launch_vehicle_interface" value="false"/>
+      <arg name="launch_sensing" value="false"/>
+      <arg name="launch_sensing_driver" value="false"/>
+      <arg name="perception_mode" value="lidar"/>
+      <arg name="lidar_detection_model" value="$(var lidar_detection_model)"/>
+      <arg name="occupancy_grid_map_method" value="$(var occupancy_grid_map_method)"/>
+      <arg name="launch_system" value="$(var system)"/>
+      <arg name="launch_map" value="$(var map)"/>
+      <arg name="launch_localization" value="$(var localization)"/>
+      <arg name="initial_pose" value="$(var initial_pose)"/>
+      <arg name="gnss_enabled" value="$(var gnss_enabled)"/>
+      <arg name="launch_perception" value="$(var perception)"/>
+      <arg name="perception_cloud_input" value="$(var lidar_perception_input)"/>
+      <arg name="launch_planning" value="$(var planning)"/>
+      <arg name="continuous_local_costmap" value="$(var continuous_local_costmap)"/>
+      <arg name="launch_control" value="$(var control)"/>
+      <arg name="launch_api" value="$(var api)"/>
+      <arg name="rviz" value="$(var rviz)"/>
+      <arg name="rviz_config_name" value="$(var rviz_config_name)"/>
+    </include>
+  </group>
+</launch>

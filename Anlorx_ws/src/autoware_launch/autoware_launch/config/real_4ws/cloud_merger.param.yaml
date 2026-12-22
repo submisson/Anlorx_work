@@ -1,0 +1,19 @@
+/**:
+  ros__parameters:
+    input_topics:
+      - /sensing/lidar/l1/pointcloud_before_sync
+      - /sensing/lidar/l2/pointcloud_before_sync
+      - /sensing/lidar/l3/pointcloud_before_sync
+      - /sensing/lidar/l4/pointcloud_before_sync
+      - /sensing/lidar/l5/pointcloud_before_sync
+    output_topic: /sensing/lidar/concatenated/pointcloud
+    output_format: xyzirc
+    output_frame: base_link
+    # Both drivers encode the exact integer start of the same 100 ms window.
+    sync_tolerance_sec: 0.0
+    expected_rate_hz: 10.0
+    log_rates: true
+    queue_size: 2
+    input_qos_depth: 1
+    max_queue_age_sec: 0.10
+    max_stamp_age_sec: 0.20

@@ -1,0 +1,13 @@
+<launch>
+  <!-- Standalone chassis. Gazebo uses this same adapter inside its vehicle interface. -->
+  <arg name="use_sim_time" default="false"/>
+  <arg name="wheel_base" default="1.2165"/>
+  <arg name="wheel_tread" default="0.68"/>
+  <arg name="wheel_radius" default="0.175"/>
+  <node pkg="anlorx_four_wheel_control_adapter" exec="four_wheel_adapter" name="four_wheel_adapter" output="screen">
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+    <param name="wheel_base" value="$(var wheel_base)"/>
+    <param name="wheel_tread" value="$(var wheel_tread)"/>
+    <param name="wheel_radius" value="$(var wheel_radius)"/>
+  </node>
+</launch>

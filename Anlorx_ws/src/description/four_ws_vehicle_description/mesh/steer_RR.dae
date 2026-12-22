@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+ <asset><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+ <library_geometries><geometry id="steer_RR" name="steer_RR"><mesh>
+  <source id="steer_RR-positions"><float_array id="steer_RR-positions-array" count="24">-0.08000000 -0.06500000 -0.10000000 0.08000000 -0.06500000 -0.10000000 0.08000000 0.06500000 -0.10000000 -0.08000000 0.06500000 -0.10000000 -0.08000000 -0.06500000 0.10000000 0.08000000 -0.06500000 0.10000000 0.08000000 0.06500000 0.10000000 -0.08000000 0.06500000 0.10000000</float_array><technique_common><accessor source="#steer_RR-positions-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+  <vertices id="steer_RR-vertices"><input semantic="POSITION" source="#steer_RR-positions"/></vertices>
+  <triangles count="12"><input semantic="VERTEX" source="#steer_RR-vertices" offset="0"/><p>0 2 1 0 3 2 4 5 6 4 6 7 0 1 5 0 5 4 1 2 6 1 6 5 2 3 7 2 7 6 3 0 4 3 4 7</p></triangles>
+ </mesh></geometry></library_geometries>
+ <library_visual_scenes><visual_scene id="Scene" name="Scene"><node id="steer_RR-node"><instance_geometry url="#steer_RR"/></node></visual_scene></library_visual_scenes>
+ <scene><instance_visual_scene url="#Scene"/></scene>
+</COLLADA>

@@ -1,0 +1,1 @@
+PASS: 12 models, 750 collision shapes, 2720 visuals; XML, Python AST, CAD calibration, hoist and deterministic world generation.

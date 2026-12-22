@@ -1,0 +1,832 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="four_ws">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 -0.175" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/chassis.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0.31" />
+      <mass value="145" />
+      <inertia ixx="20" iyy="44" izz="55" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="platform">
+      <origin xyz="0 0 0.12" rpy="0 0 0" />
+      <geometry>
+        <box size="1.83 0.89 0.28" />
+      </geometry>
+    </collision>
+    <collision name="cabinet">
+      <origin xyz="0 0.43 0.92" rpy="0 0 0" />
+      <geometry>
+        <box size="1.88 0.24 1.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="susp_FL">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/susp_FL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="1" />
+      <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="susp_FL_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="susp_FL" />
+    <origin xyz="0.60825 0.3401480440 0.2305" />
+  </joint>
+  <link name="steer_FL">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/steer_FL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 -0.11" />
+      <mass value="3" />
+      <inertia ixx="0.02" iyy="0.02" izz="0.012" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="steer_FL_joint" type="revolute">
+    <parent link="susp_FL" />
+    <child link="steer_FL" />
+    <origin xyz="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="110" velocity="1.0" />
+    <dynamics damping="0.3" friction="0" />
+  </joint>
+  <link name="wheel_FL">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/wheel_FL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="5" />
+      <inertia ixx="0.0425" iyy="0.07656" izz="0.0425" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="tire">
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.175" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="wheel_FL">
+    <mu1>1.1</mu1>
+    <mu2>1.1</mu2>
+    <kp>250000</kp>
+    <kd>300</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.25</maxVel>
+  </gazebo>
+  <joint name="wheel_FL_joint" type="continuous">
+    <parent link="steer_FL" />
+    <child link="wheel_FL" />
+    <origin xyz="0.0000000000 0.0030000000 -0.2305000000" />
+    <axis xyz="0 1 0" />
+    <limit effort="65" velocity="8.571428571428571" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="susp_FR">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/susp_FR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="1" />
+      <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="susp_FR_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="susp_FR" />
+    <origin xyz="0.60825 -0.3398519560 0.2305" />
+  </joint>
+  <link name="steer_FR">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/steer_FR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 -0.11" />
+      <mass value="3" />
+      <inertia ixx="0.02" iyy="0.02" izz="0.012" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="steer_FR_joint" type="revolute">
+    <parent link="susp_FR" />
+    <child link="steer_FR" />
+    <origin xyz="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="110" velocity="1.0" />
+    <dynamics damping="0.3" friction="0" />
+  </joint>
+  <link name="wheel_FR">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/wheel_FR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="5" />
+      <inertia ixx="0.0425" iyy="0.07656" izz="0.0425" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="tire">
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.175" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="wheel_FR">
+    <mu1>1.1</mu1>
+    <mu2>1.1</mu2>
+    <kp>250000</kp>
+    <kd>300</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.25</maxVel>
+  </gazebo>
+  <joint name="wheel_FR_joint" type="continuous">
+    <parent link="steer_FR" />
+    <child link="wheel_FR" />
+    <origin xyz="0.0000000000 -0.0030000000 -0.2305000000" />
+    <axis xyz="0 1 0" />
+    <limit effort="65" velocity="8.571428571428571" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="susp_RL">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/susp_RL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="1" />
+      <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="susp_RL_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="susp_RL" />
+    <origin xyz="-0.60825 0.3398519560 0.2305" />
+  </joint>
+  <link name="steer_RL">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/steer_RL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 -0.11" />
+      <mass value="3" />
+      <inertia ixx="0.02" iyy="0.02" izz="0.012" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="steer_RL_joint" type="revolute">
+    <parent link="susp_RL" />
+    <child link="steer_RL" />
+    <origin xyz="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="110" velocity="1.0" />
+    <dynamics damping="0.3" friction="0" />
+  </joint>
+  <link name="wheel_RL">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/wheel_RL.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="5" />
+      <inertia ixx="0.0425" iyy="0.07656" izz="0.0425" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="tire">
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.175" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="wheel_RL">
+    <mu1>1.1</mu1>
+    <mu2>1.1</mu2>
+    <kp>250000</kp>
+    <kd>300</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.25</maxVel>
+  </gazebo>
+  <joint name="wheel_RL_joint" type="continuous">
+    <parent link="steer_RL" />
+    <child link="wheel_RL" />
+    <origin xyz="0.0000000000 0.0030000000 -0.2305000000" />
+    <axis xyz="0 1 0" />
+    <limit effort="65" velocity="8.571428571428571" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="susp_RR">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/susp_RR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="1" />
+      <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="susp_RR_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="susp_RR" />
+    <origin xyz="-0.60825 -0.3401480440 0.2305" />
+  </joint>
+  <link name="steer_RR">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/steer_RR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 -0.11" />
+      <mass value="3" />
+      <inertia ixx="0.02" iyy="0.02" izz="0.012" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="steer_RR_joint" type="revolute">
+    <parent link="susp_RR" />
+    <child link="steer_RR" />
+    <origin xyz="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="110" velocity="1.0" />
+    <dynamics damping="0.3" friction="0" />
+  </joint>
+  <link name="wheel_RR">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/wheel_RR.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="5" />
+      <inertia ixx="0.0425" iyy="0.07656" izz="0.0425" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="tire">
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="0.175" length="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="wheel_RR">
+    <mu1>1.1</mu1>
+    <mu2>1.1</mu2>
+    <kp>250000</kp>
+    <kd>300</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.25</maxVel>
+  </gazebo>
+  <joint name="wheel_RR_joint" type="continuous">
+    <parent link="steer_RR" />
+    <child link="wheel_RR" />
+    <origin xyz="0.0000000000 -0.0030000000 -0.2305000000" />
+    <axis xyz="0 1 0" />
+    <limit effort="65" velocity="8.571428571428571" />
+    <dynamics damping="0.05" friction="0" />
+  </joint>
+  <link name="payload">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/payload.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 -0.04 0.77" />
+      <mass value="40" />
+      <inertia ixx="2.4" iyy="24.8" izz="25.2" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision name="load">
+      <origin xyz="0 -0.043 0.773" rpy="0 0 0" />
+      <geometry>
+        <box size="2.68 0.61 0.60" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="payload_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="payload" />
+    <origin xyz="0 0 -0.175" />
+  </joint>
+  <link name="sensor_rail">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_rail.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="1" />
+      <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="sensor_rail_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="sensor_rail" />
+    <origin xyz="0 0 -0.175" />
+  </joint>
+  <link name="sensor_kit_base_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="sensor_kit_base_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="sensor_kit_base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l1_base_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_mid360.dae" />
+      </geometry>
+    </visual>
+    <collision name="housing">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.065 0.065 0.060" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mid360_l1_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="mid360_l1_base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l1">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="mid360_l1_joint" type="fixed">
+    <parent link="mid360_l1_base_link" />
+    <child link="mid360_l1" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l2_base_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_mid360.dae" />
+      </geometry>
+    </visual>
+    <collision name="housing">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.065 0.065 0.060" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mid360_l2_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="mid360_l2_base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l2">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="mid360_l2_joint" type="fixed">
+    <parent link="mid360_l2_base_link" />
+    <child link="mid360_l2" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l3_base_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_mid360.dae" />
+      </geometry>
+    </visual>
+    <collision name="housing">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.065 0.065 0.060" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mid360_l3_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="mid360_l3_base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l3">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="mid360_l3_joint" type="fixed">
+    <parent link="mid360_l3_base_link" />
+    <child link="mid360_l3" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l4_base_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_mid360.dae" />
+      </geometry>
+    </visual>
+    <collision name="housing">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.065 0.065 0.060" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mid360_l4_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="mid360_l4_base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l4">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="mid360_l4_joint" type="fixed">
+    <parent link="mid360_l4_base_link" />
+    <child link="mid360_l4" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l5_base_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_mid360.dae" />
+      </geometry>
+    </visual>
+    <collision name="housing">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.065 0.065 0.060" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mid360_l5_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="mid360_l5_base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="mid360_l5">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="mid360_l5_joint" type="fixed">
+    <parent link="mid360_l5_base_link" />
+    <child link="mid360_l5" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="CAM_FRONT/camera_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_CAM_FRONT.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="CAM_FRONT_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="CAM_FRONT/camera_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="CAM_FRONT/camera_optical_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="CAM_FRONT_optical_joint" type="fixed">
+    <parent link="CAM_FRONT/camera_link" />
+    <child link="CAM_FRONT/camera_optical_link" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="CAM_FRONT_LEFT/camera_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 -0.9599310886" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_CAM_FRONT_LEFT.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="CAM_FRONT_LEFT_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="CAM_FRONT_LEFT/camera_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="CAM_FRONT_LEFT/camera_optical_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="CAM_FRONT_LEFT_optical_joint" type="fixed">
+    <parent link="CAM_FRONT_LEFT/camera_link" />
+    <child link="CAM_FRONT_LEFT/camera_optical_link" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="CAM_FRONT_RIGHT/camera_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0.9599310886" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_CAM_FRONT_RIGHT.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="CAM_FRONT_RIGHT_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="CAM_FRONT_RIGHT/camera_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="CAM_FRONT_RIGHT/camera_optical_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="CAM_FRONT_RIGHT_optical_joint" type="fixed">
+    <parent link="CAM_FRONT_RIGHT/camera_link" />
+    <child link="CAM_FRONT_RIGHT/camera_optical_link" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="CAM_BACK/camera_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 -3.1415926536" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_CAM_BACK.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="CAM_BACK_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="CAM_BACK/camera_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="CAM_BACK/camera_optical_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="CAM_BACK_optical_joint" type="fixed">
+    <parent link="CAM_BACK/camera_link" />
+    <child link="CAM_BACK/camera_optical_link" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="CAM_BACK_LEFT/camera_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 -2.1816615650" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_CAM_BACK_LEFT.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="CAM_BACK_LEFT_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="CAM_BACK_LEFT/camera_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="CAM_BACK_LEFT/camera_optical_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="CAM_BACK_LEFT_optical_joint" type="fixed">
+    <parent link="CAM_BACK_LEFT/camera_link" />
+    <child link="CAM_BACK_LEFT/camera_optical_link" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="CAM_BACK_RIGHT/camera_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 2.1816615650" />
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_CAM_BACK_RIGHT.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="CAM_BACK_RIGHT_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="CAM_BACK_RIGHT/camera_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="CAM_BACK_RIGHT/camera_optical_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="CAM_BACK_RIGHT_optical_joint" type="fixed">
+    <parent link="CAM_BACK_RIGHT/camera_link" />
+    <child link="CAM_BACK_RIGHT/camera_optical_link" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="tamagawa/imu_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_imu.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="imu_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="tamagawa/imu_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="gnss_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="4e-05" iyy="4e-05" izz="4e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://four_ws_vehicle_description/mesh/sensor_gnss.dae" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="gnss_mount_joint" type="fixed">
+    <parent link="sensor_kit_base_link" />
+    <child link="gnss_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <gazebo>
+    <plugin name="four_ws_drive" filename="libfour_ws_drive.so" />
+    <plugin name="four_ws_mid360" filename="libfour_ws_mid360.so">
+      <points_per_frame>2400</points_per_frame>
+      <frame_rate>10</frame_rate>
+      <min_range>0.1</min_range>
+      <max_range>70.0</max_range>
+    </plugin>
+  </gazebo>
+  <gazebo reference="base_link">
+    <sensor name="four_ws_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <pose>0 0 0 0 0 0</pose>
+      <imu>
+        <angular_velocity>
+          <x>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>0.0002</stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>0.0002</stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>0.0002</stddev>
+            </noise>
+          </z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </z>
+        </linear_acceleration>
+      </imu>
+      <plugin name="four_ws_imu" filename="libgazebo_ros_imu_sensor.so">
+        <ros>
+          <remapping>~/out:=/sensing/imu/imu_data</remapping>
+        </ros>
+        <frame_name>tamagawa/imu_link</frame_name>
+        <initial_orientation_as_reference>false</initial_orientation_as_reference>
+      </plugin>
+    </sensor>
+  </gazebo>
+</robot>

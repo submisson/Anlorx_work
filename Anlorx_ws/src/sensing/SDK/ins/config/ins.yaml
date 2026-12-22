@@ -1,0 +1,23 @@
+ins:
+  ros__parameters:
+    port: /dev/ttyUSB0
+    baudrate: 230400
+    frame_id: base_link
+    gps_frame_id: ''
+    imu_topic: /imu_raw
+    gps_topic: /gps/fix
+    asensing_topic: ASENSING_INS
+    publish_asensing_msg: true
+    vehicle_frame_output: true
+    gps_imu_axis_compatible: false
+    gps_imu_covariance_compatible: false
+    legacy_gps_status: false
+    orientation_enu: false
+    use_gps_time: false
+    gps_utc_leap_seconds: 18
+    frame_mode: 'auto'
+    qos_depth: 100
+    qos_reliable: true
+    poll_interval_ms: 1
+    auto_idle_ms: 20
+    reconnect_ms: 1000

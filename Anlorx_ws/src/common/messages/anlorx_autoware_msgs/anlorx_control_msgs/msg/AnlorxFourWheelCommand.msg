@@ -1,0 +1,10 @@
+# AnlorxFourWheelCommand.msg
+
+std_msgs/Header header
+builtin_interfaces/Time control_time
+builtin_interfaces/Time valid_until
+
+anlorx_control_msgs/AnlorxWheelCommand front_left
+anlorx_control_msgs/AnlorxWheelCommand front_right
+anlorx_control_msgs/AnlorxWheelCommand rear_left
+anlorx_control_msgs/AnlorxWheelCommand rear_right

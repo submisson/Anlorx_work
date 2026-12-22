@@ -1,0 +1,14 @@
+# Optional ZED 2i RGB-D profile, applied after zed2i.yaml via ros_params_override_path.
+# Optimize the FP16 NEURAL_LIGHT model first: ZED_Diagnostic -nrlo_light
+---
+/**:
+    ros__parameters:
+        depth:
+            depth_mode: 'NEURAL_LIGHT'
+            depth_precision: 'FP16'
+            publish_depth_map: true
+            publish_point_cloud: true
+
+        pos_tracking:
+            pos_tracking_enabled: true
+            publish_odom_pose: true

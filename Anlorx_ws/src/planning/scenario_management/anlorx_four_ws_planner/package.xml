@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>anlorx_four_ws_planner</name>
+  <version>0.1.0</version>
+  <description>Four wheel lane-grid routing, MPPI tracking and interlocked right-side pallet handling</description>
+  <maintainer email="maintainer@example.invalid">Anlorx Maintainer</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>anlorx_control_msgs</depend>
+  <depend>anlorx_vehicle_msgs</depend>
+  <depend>autoware_adapi_v1_msgs</depend>
+  <depend>autoware_vehicle_msgs</depend>
+  <depend>autoware_planning_msgs</depend>
+  <depend>tier4_vehicle_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>rclcpp</depend>
+  <exec_depend>autoware_map_loader</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

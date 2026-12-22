@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" generator="four_ws_gazebo">
+  <MetaInfo format_version="1.1" map_version="1" />
+  <node id="1" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="-12" />
+    <tag k="local_y" v="2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="2" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="-6" />
+    <tag k="local_y" v="2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="3" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="0" />
+    <tag k="local_y" v="2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="4" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="6" />
+    <tag k="local_y" v="2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="5" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="12" />
+    <tag k="local_y" v="2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="6" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="18" />
+    <tag k="local_y" v="2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="7" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="24" />
+    <tag k="local_y" v="2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="8" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="30" />
+    <tag k="local_y" v="2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="11" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="-12" />
+    <tag k="local_y" v="-2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="12" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="-6" />
+    <tag k="local_y" v="-2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="13" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="0" />
+    <tag k="local_y" v="-2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="14" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="6" />
+    <tag k="local_y" v="-2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="15" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="12" />
+    <tag k="local_y" v="-2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="16" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="18" />
+    <tag k="local_y" v="-2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="17" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="24" />
+    <tag k="local_y" v="-2" />
+    <tag k="ele" v="0" />
+  </node>
+  <node id="18" lat="0" lon="0" version="1" visible="true">
+    <tag k="local_x" v="30" />
+    <tag k="local_y" v="-2" />
+    <tag k="ele" v="0" />
+  </node>
+  <way id="100" version="1">
+    <nd ref="1" />
+    <nd ref="2" />
+    <nd ref="3" />
+    <nd ref="4" />
+    <nd ref="5" />
+    <nd ref="6" />
+    <nd ref="7" />
+    <nd ref="8" />
+    <tag k="type" v="line_thin" />
+    <tag k="subtype" v="solid" />
+  </way>
+  <way id="101" version="1">
+    <nd ref="11" />
+    <nd ref="12" />
+    <nd ref="13" />
+    <nd ref="14" />
+    <nd ref="15" />
+    <nd ref="16" />
+    <nd ref="17" />
+    <nd ref="18" />
+    <tag k="type" v="line_thin" />
+    <tag k="subtype" v="solid" />
+  </way>
+  <relation id="200" version="1">
+    <member type="way" ref="100" role="left" />
+    <member type="way" ref="101" role="right" />
+    <tag k="type" v="lanelet" />
+    <tag k="subtype" v="road" />
+    <tag k="location" v="urban" />
+    <tag k="one_way" v="yes" />
+    <tag k="participant:vehicle" v="yes" />
+    <tag k="speed_limit" v="5" />
+  </relation>
+</osm>

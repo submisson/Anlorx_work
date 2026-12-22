@@ -1,0 +1,38 @@
+<launch>
+  <group if="$(var launch_sensing_driver)">
+    <group>
+      <include file="$(find-pkg-share ins)/launch/demo.launch.py">
+        <arg name="port" value="$(var imu_port)"/>
+        <arg name="baudrate" value="$(var imu_baudrate)"/>
+        <arg name="imu_topic" value="/sensing/imu/tamagawa/imu_raw"/>
+        <arg name="frame_id" value="base_link"/>
+        <arg name="vehicle_frame_output" value="true"/>
+        <arg name="use_sim_time" value="false"/>
+      </include>
+    </group>
+  </group>
+  <include file="$(find-pkg-share autoware_launch)/launch/components/real_4ws_lidar.launch.py">
+    <arg name="launch_sensing_driver" value="$(var launch_sensing_driver)"/>
+    <arg name="launch_lidar_fusion" value="$(var launch_lidar_fusion)"/>
+    <arg name="lidar_intra_process" value="$(var lidar_intra_process)"/>
+    <arg name="with_autoware" value="$(var with_autoware)"/>
+    <arg name="lidar_share_container" value="$(var lidar_share_container)"/>
+    <arg name="lidar_perception_input" value="$(var lidar_perception_input)"/>
+    <arg name="rslidar_config" value="$(var rslidar_config)"/>
+    <arg name="livox_config" value="$(var livox_config)"/>
+    <arg name="livox_output" value="$(var livox_output)"/>
+    <arg name="livox_realtime_pointcloud" value="$(var livox_realtime_pointcloud)"/>
+    <arg name="merger_param_path" value="$(var merger_param_path)"/>
+  </include>
+  <!-- Alias the existing roof mount. Apply optical-centre corrections in one place. -->
+  <node pkg="tf2_ros" exec="static_transform_publisher" name="roof_lidar_tf"
+        args="--frame-id mid360_l1 --child-frame-id rslidar"/>
+  <group>
+    <push-ros-namespace namespace="sensing"/>
+    <include file="$(find-pkg-share four_ws_sensor_kit_launch)/launch/imu.launch.xml"/>
+    <include file="$(find-pkg-share autoware_vehicle_velocity_converter)/launch/vehicle_velocity_converter.launch.xml">
+      <arg name="input_vehicle_velocity_topic" value="/vehicle/status/velocity_status"/>
+      <arg name="output_twist_with_covariance" value="/sensing/vehicle_velocity_converter/twist_with_covariance"/>
+    </include>
+  </group>
+</launch>

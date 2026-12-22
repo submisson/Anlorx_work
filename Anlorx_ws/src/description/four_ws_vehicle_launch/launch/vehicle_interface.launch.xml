@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Arguments supplied by tier4_vehicle_launch. The chassis driver owns mode and gear. -->
+  <arg name="vehicle_id" default="$(env VEHICLE_ID default)"/>
+  <arg name="raw_vehicle_cmd_converter_param_path" default=""/>
+  <arg name="initial_engage_state" default="false"/>
+  <arg name="use_sim_time" default="false"/>
+  <arg name="vehicle_info" default="$(find-pkg-share four_ws_vehicle_description)/config/vehicle_info.param.yaml"/>
+  <arg name="max_wheel_radps" default="8.571428"/>
+  <node pkg="anlorx_four_wheel_control_adapter" exec="four_wheel_adapter" name="four_wheel_adapter" output="screen">
+    <param from="$(var vehicle_info)"/>
+    <param name="use_sim_time" value="$(var use_sim_time)"/>
+    <param name="max_wheel_radps" value="$(var max_wheel_radps)"/>
+  </node>
+</launch>

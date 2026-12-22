@@ -1,0 +1,10 @@
+<launch>
+  <arg name="can_bind_ip" default="0.0.0.0"/>
+  <arg name="can_port" default="8001"/>
+  <arg name="enable_tx" default="true"/>
+  <node pkg="can_connect" exec="can_connect" name="can_connect" output="screen">
+    <param name="bind_ip" value="$(var can_bind_ip)"/>
+    <param name="port" value="$(var can_port)"/>
+    <param name="enable_tx" value="$(var enable_tx)"/>
+  </node>
+</launch>

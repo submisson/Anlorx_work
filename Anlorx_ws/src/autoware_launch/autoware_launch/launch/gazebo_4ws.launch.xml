@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="with_autoware" default="false"/>
+  <arg name="lidar_detection_model" default="clustering"/>
+  <arg name="occupancy_grid_map_method" default="laserscan_based" description="CPU mapping for Gazebo. Set pointcloud_based to use CUDA."/>
+  <arg name="gnss_enabled" default="false"/>
+  <arg name="planning_module_preset" default="four_ws_gazebo"/>
+  <arg name="use_traffic_light_recognition" default="false"/>
+  <!-- Optional profiling node, not the duplicated-node safety checker. -->
+  <arg name="launch_processing_time_checker" default="false"/>
+  <arg name="component_state_monitor_topic_path" default="$(find-pkg-share autoware_launch)/config/system/component_state_monitor/topics_gazebo_no_lights.yaml" unless="$(var use_traffic_light_recognition)"/>
+  <arg name="component_state_monitor_topic_path" default="$(find-pkg-share autoware_launch)/config/system/component_state_monitor/topics.yaml" if="$(var use_traffic_light_recognition)"/>
+  <arg name="start_simulator" default="true"/>
+  <arg name="start_vehicle_interface" default="true" description="Start the single Gazebo vehicle interface when with_autoware is true"/>
+  <arg name="world" default="$(find-pkg-share mall_construction)/worlds/mall.world" unless="$(var with_autoware)"/>
+  <arg name="world" default="$(find-pkg-share four_ws_gazebo)/worlds/yard.world" if="$(var with_autoware)"/>
+  <arg name="map_path" default="$(find-pkg-share four_ws_gazebo)/map"/>
+  <arg name="launch_grid_map" default="false"/>
+  <arg name="four_ws_planner_config" default="$(find-pkg-share anlorx_four_ws_planner)/config/four_ws.param.yaml"/>
+  <arg name="grid_map_path" default="$(var map_path)/grid_map.yaml"/>
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="points_per_frame" default="2400"/>
+  <arg name="pattern_csv" default=""/>
+  <!-- Simulation-only: clicking RViz 2D Pose Estimate teleports the Gazebo entity. -->
+  <arg name="sync_initialpose_to_gazebo" default="true"/>
+  <arg name="x" default="0"/><arg name="y" default="0"/><arg name="z" default="0.205"/><arg name="yaw" default="0"/>
+  <arg name="initial_pose" default="[0.0, 0.0, 0.175, 0.0, 0.0, 0.0, 1.0]"/>
+  <arg name="stock_control" default="true" description="Enable gated Anlorx control and four-wheel vehicle reports"/>
+  <arg name="data_path" default="$(env HOME)/autoware_data/ml_models"/>
+  <arg name="system" default="true"/><arg name="map" default="true"/>
+  <arg name="localization" default="true"/><arg name="perception" default="true"/>
+  <arg name="planning" default="true"/><arg name="control" default="true"/>
+  <arg name="api" default="true"/>
+  <arg name="system_run_mode" default="logging_simulation"/>
+  <group if="$(var with_autoware)">
+    <group if="$(var map)">
+      <include file="$(find-pkg-share four_ws_gazebo)/launch/check_grid_map.launch.py" if="$(var launch_grid_map)">
+        <arg name="world" value="$(var world)"/>
+        <arg name="grid_map_path" value="$(var grid_map_path)"/>
+      </include>
+    </group>
+  </group>
+  <group if="$(var start_simulator)">
+    <include file="$(find-pkg-share four_ws_gazebo)/launch/simulation.launch.py">
+      <arg name="world" value="$(var world)"/><arg name="gui" value="$(var gui)"/>
+      <arg name="pattern_csv" value="$(var pattern_csv)"/><arg name="points_per_frame" value="$(var points_per_frame)"/>
+      <arg name="x" value="$(var x)"/><arg name="y" value="$(var y)"/><arg name="z" value="$(var z)"/><arg name="yaw" value="$(var yaw)"/>
+      <arg name="sync_initialpose_to_gazebo" value="$(var sync_initialpose_to_gazebo)"/>
+    </include>
+  </group>
+  <group if="$(var with_autoware)">
+    <node pkg="four_ws_gazebo_autoware" exec="vehicle_interface.py" output="screen" if="$(var start_vehicle_interface)">
+      <param name="use_sim_time" value="true"/>
+      <param name="stock_control" value="$(var stock_control)"/>
+    </node>
+    <!-- Relay the raw RViz pose only after Gazebo has generated fresh LiDAR scans. -->
+    <node pkg="four_ws_gazebo" exec="initial_pose_bridge.py" output="screen">
+      <param name="use_sim_time" value="true"/>
+      <param name="wait_cloud_frames" value="2"/>
+    </node>
+    <include file="$(find-pkg-share autoware_launch)/launch/autoware.launch.xml">
+      <arg name="vehicle_model" value="four_ws_vehicle"/><arg name="sensor_model" value="four_ws_sensor_kit"/>
+      <arg name="launch_grid_map" value="$(var launch_grid_map)"/>
+      <arg name="four_ws_planner_config" value="$(var four_ws_planner_config)"/>
+      <arg name="grid_map_path" value="$(var grid_map_path)"/>
+      <arg name="map_path" value="$(var map_path)"/><arg name="data_path" value="$(var data_path)"/>
+      <arg name="is_simulation" value="true"/><arg name="use_sim_time" value="true"/>
+      <arg name="system_run_mode" value="$(var system_run_mode)"/>
+      <arg name="launch_sensing" value="false"/><arg name="launch_vehicle" value="false"/>
+      <arg name="launch_sensing_driver" value="false"/><arg name="launch_vehicle_interface" value="false"/>
+      <arg name="launch_system_monitor" value="false"/>
+      <arg name="use_traffic_light_recognition" value="$(var use_traffic_light_recognition)"/>
+      <arg name="lidar_detection_model" value="$(var lidar_detection_model)"/>
+      <arg name="occupancy_grid_map_method" value="$(var occupancy_grid_map_method)"/>
+      <arg name="gnss_enabled" value="$(var gnss_enabled)"/>
+      <arg name="planning_module_preset" value="$(var planning_module_preset)"/>
+      <arg name="launch_processing_time_checker" value="$(var launch_processing_time_checker)"/>
+      <arg name="component_state_monitor_topic_path" value="$(var component_state_monitor_topic_path)"/>
+      <arg name="perception_mode" value="lidar"/><arg name="initial_pose" value="$(var initial_pose)"/>
+      <arg name="rviz_config_name" value="autoware_gazebo.rviz"/>
+      <arg name="launch_system" value="$(var system)"/><arg name="launch_map" value="$(var map)"/>
+      <arg name="launch_localization" value="$(var localization)"/><arg name="launch_perception" value="$(var perception)"/>
+      <arg name="launch_planning" value="$(var planning)"/><arg name="launch_control" value="$(var control)"/>
+      <arg name="launch_api" value="$(var api)"/><arg name="rviz" value="$(var rviz)"/>
+    </include>
+  </group>
+</launch>

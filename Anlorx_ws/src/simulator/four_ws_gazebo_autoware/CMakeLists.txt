@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(four_ws_gazebo_autoware)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS scripts/vehicle_interface.py DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/kinematics.py scripts/interface_instance.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

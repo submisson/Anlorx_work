@@ -1,0 +1,10 @@
+<launch>
+  <arg name="enable_tx" default="false"/>
+  <arg name="authorization_id" default="-1"/>
+  <arg name="wheel_radius" default="0.175"/>
+  <node pkg="can_client" exec="can_client" name="can_client" output="screen">
+    <param name="enable_tx" value="$(var enable_tx)"/>
+    <param name="authorization_id" value="$(var authorization_id)"/>
+    <param name="wheel_radius" value="$(var wheel_radius)"/>
+  </node>
+</launch>

@@ -1,0 +1,28 @@
+fleet_bridge:
+  ros__parameters:
+    vehicle_id: AV-001
+    server_host: 127.0.0.1
+    server_port: 7443
+    ca_file: /home/wangtao/fleet-console/signer/ca.crt
+    cert_file: /home/wangtao/fleet-console/signer/AV-001.crt
+    key_file: /home/wangtao/fleet-console/signer/AV-001.key
+    odometry_topic: /localization/kinematic_state
+    map_frame: map
+    coordinate_ref: ""
+    base_frame: base_link
+    source_pcd: /home/wangtao/autoware_data/maps/sample-map-planning/pointcloud_map.pcd
+    source_osm: /home/wangtao/autoware_data/maps/sample-map-planning/lanelet2_map.osm
+    source_projector: /home/wangtao/autoware_data/maps/sample-map-planning/map_projector_info.yaml
+    pcd_save_root: /data/received/clouds
+    osm_save_root: /data/received/lanes
+    camera_names: [front]
+    camera_formats: [compressed]
+    camera_topics: [/sensing/camera/camera0/image_rect_color/compressed]
+    status_prefixes: [/api/, /vehicle/status/]
+    extra_status_topics: [/diagnostics, /autoware/state]
+    remote_enabled: false
+    permit_topic: /fleet/local_remote_permit
+    remote_control_topic: /api/external/set/command/remote/control
+    remote_heartbeat_topic: /api/external/set/command/remote/heartbeat
+    remote_gear_topic: /api/external/set/command/remote/shift
+    gear_report_topic: /vehicle/status/gear_status

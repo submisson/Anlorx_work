@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="any">
+    <General>
+      <!-- Multicast participant discovery, unicast data. Leave NIC selection
+           and domain ID to the deployment. Optimized for on-board readers. -->
+      <AllowMulticast>spdp</AllowMulticast>
+      <MaxMessageSize>61440 B</MaxMessageSize>
+    </General>
+    <Internal>
+      <!-- Request room for a burst of cloud datagrams. Linux may cap these
+           requests. Do not require a privileged change to start the nodes. -->
+      <SocketReceiveBufferSize max="8388608 B"/>
+      <SocketSendBufferSize max="4194304 B"/>
+    </Internal>
+  </Domain>
+</CycloneDDS>

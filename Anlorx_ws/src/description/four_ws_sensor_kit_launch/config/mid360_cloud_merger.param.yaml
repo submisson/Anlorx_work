@@ -1,0 +1,17 @@
+/**:
+  ros__parameters:
+    input_topics:
+      - /sensing/lidar/l1/pointcloud_before_sync
+      - /sensing/lidar/l2/pointcloud_before_sync
+      - /sensing/lidar/l3/pointcloud_before_sync
+      - /sensing/lidar/l4/pointcloud_before_sync
+      - /sensing/lidar/l5/pointcloud_before_sync
+    output_topic: /sensing/lidar/concatenated/pointcloud
+    output_frame: base_link
+    # Seconds. All five acquisition stamps must fit in a single window.
+    sync_tolerance_sec: 0.075
+    queue_size: 3
+    input_qos_depth: 2
+    max_queue_age_sec: 0.25
+    # Allow simulation and offline playback without a matching system clock.
+    max_stamp_age_sec: 0.0

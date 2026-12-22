@@ -1,0 +1,72 @@
+{
+  "lidars": [
+    {
+      "ip": "192.168.86.201",
+      "frame_id": "lidar_front_link",
+      "imu_frame_id": "lidar_front_link",
+      "point_topic": "/lidar/front/points",
+      "imu_topic": "/lidar/front/imu",
+      "filter": {
+        "enabled": false,
+        "range_min": 0.3,
+        "range_max": 40,
+        "azimuth_min": -90,
+        "azimuth_max": 90,
+        "azimuth_mode": "keep",
+        "elevation_min": -90,
+        "elevation_max": 90
+      }
+    },
+    {
+      "ip": "192.168.86.202",
+      "frame_id": "lidar_rear_link",
+      "imu_frame_id": "lidar_rear_link",
+      "point_topic": "/lidar/rear/points",
+      "imu_topic": "/lidar/rear/imu",
+      "filter": {
+        "enabled": false,
+        "range_min": 0.3,
+        "range_max": 30,
+        "azimuth_min": 90,
+        "azimuth_max": -90,
+        "azimuth_mode": "keep",
+        "elevation_min": -90,
+        "elevation_max": 90
+      }
+    },
+    {
+      "ip": "192.168.86.203",
+      "frame_id": "lidar_left_link",
+      "imu_frame_id": "lidar_left_link",
+      "point_topic": "/lidar/left/points",
+      "imu_topic": "/lidar/left/imu",
+      "filter": {
+        "enabled": false,
+        "range_min": 0.3,
+        "range_max": 30,
+        "azimuth_min": 90,
+        "azimuth_max": -90,
+        "azimuth_mode": "keep",
+        "elevation_min": -90,
+        "elevation_max": 90
+      }
+    },
+    {
+      "ip": "192.168.86.204",
+      "frame_id": "lidar_right_link",
+      "imu_frame_id": "lidar_right_link",
+      "point_topic": "/lidar/right/points",
+      "imu_topic": "/lidar/right/imu",
+      "filter": {
+        "enabled": false,
+        "range_min": 0.3,
+        "range_max": 30,
+        "azimuth_min": 90,
+        "azimuth_max": -90,
+        "azimuth_mode": "keep",
+        "elevation_min": -90,
+        "elevation_max": 90
+      }
+    }
+  ]
+}

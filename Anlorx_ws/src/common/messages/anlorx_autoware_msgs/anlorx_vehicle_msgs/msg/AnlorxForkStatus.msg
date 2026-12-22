@@ -1,0 +1,12 @@
+std_msgs/Header header
+float64 height_m
+float64 slide_m
+bool homed
+bool healthy
+bool loaded
+bool inserted
+bool clear_to_move
+bool lift_upper_limit
+bool lift_lower_limit
+bool slide_left_limit
+bool slide_right_limit

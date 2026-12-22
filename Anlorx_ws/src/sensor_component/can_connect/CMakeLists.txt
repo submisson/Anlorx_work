@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.8)
+project(can_connect)
+
+find_package(ament_cmake REQUIRED)
+set(deps rclcpp can_msgs)
+foreach(dep IN LISTS deps)
+  find_package(${dep} REQUIRED)
+endforeach()
+
+add_executable(${PROJECT_NAME} src/can_connect_ros2.cpp)
+target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_17)
+ament_target_dependencies(${PROJECT_NAME} ${deps})
+install(TARGETS ${PROJECT_NAME} DESTINATION lib/${PROJECT_NAME})
+install(FILES launch/can_connect.launch.xml DESTINATION share/${PROJECT_NAME}/launch)
+
+if(BUILD_TESTING)
+  enable_testing()
+  add_executable(test_can_envelope test/test_can_envelope.cpp)
+  target_compile_features(test_can_envelope PRIVATE cxx_std_17)
+  add_test(NAME can_envelope COMMAND test_can_envelope)
+endif()
+ament_package()

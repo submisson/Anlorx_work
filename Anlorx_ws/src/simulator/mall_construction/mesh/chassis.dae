@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+ <asset><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+ <library_geometries><geometry id="chassis" name="chassis"><mesh>
+  <source id="chassis-positions"><float_array id="chassis-positions-array" count="48">-0.91500000 -0.44500000 0.12000000 0.91500000 -0.44500000 0.12000000 0.91500000 0.44500000 0.12000000 -0.91500000 0.44500000 0.12000000 -0.91500000 -0.44500000 0.40000000 0.91500000 -0.44500000 0.40000000 0.91500000 0.44500000 0.40000000 -0.91500000 0.44500000 0.40000000 -0.94000000 0.31000000 0.39000000 0.94000000 0.31000000 0.39000000 0.94000000 0.55000000 0.39000000 -0.94000000 0.55000000 0.39000000 -0.94000000 0.31000000 1.45000000 0.94000000 0.31000000 1.45000000 0.94000000 0.55000000 1.45000000 -0.94000000 0.55000000 1.45000000</float_array><technique_common><accessor source="#chassis-positions-array" count="16" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+  <vertices id="chassis-vertices"><input semantic="POSITION" source="#chassis-positions"/></vertices>
+  <triangles count="24"><input semantic="VERTEX" source="#chassis-vertices" offset="0"/><p>0 2 1 0 3 2 4 5 6 4 6 7 0 1 5 0 5 4 1 2 6 1 6 5 2 3 7 2 7 6 3 0 4 3 4 7 8 10 9 8 11 10 12 13 14 12 14 15 8 9 13 8 13 12 9 10 14 9 14 13 10 11 15 10 15 14 11 8 12 11 12 15</p></triangles>
+ </mesh></geometry></library_geometries>
+ <library_visual_scenes><visual_scene id="Scene" name="Scene"><node id="chassis-node"><instance_geometry url="#chassis"/></node></visual_scene></library_visual_scenes>
+ <scene><instance_visual_scene url="#Scene"/></scene>
+</COLLADA>

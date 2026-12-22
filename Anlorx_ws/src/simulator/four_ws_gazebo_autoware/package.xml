@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>four_ws_gazebo_autoware</name><version>1.0.0</version>
+  <description>Autoware vehicle reports and Anlorx independent steering adapter for Gazebo</description>
+  <maintainer email="maintainer@example.invalid">4WS vehicle maintainer</maintainer><license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>four_ws_gazebo</exec_depend><exec_depend>anlorx_control_msgs</exec_depend>
+  <exec_depend>anlorx_four_wheel_control_adapter</exec_depend>
+  <exec_depend>four_ws_vehicle_description</exec_depend>
+  <exec_depend>autoware_vehicle_msgs</exec_depend><exec_depend>tier4_vehicle_msgs</exec_depend>
+  <exec_depend>rclpy</exec_depend><exec_depend>ament_index_python</exec_depend><exec_depend>geometry_msgs</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
